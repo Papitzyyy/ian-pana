@@ -23,6 +23,7 @@ uniform vec4  uTilde;       // centre and half size of the wave over the n
 uniform float uWave;        // its height, css px
 uniform vec3  uDrop[${MAX_DROPS}]; // x, y, radius
 uniform int   uDrops;
+uniform float uClear;       // 1 on phones: the same glass with less shadow and glare, so it reads when small
 
 float melt(float a, float b) {
   float e = clamp(.5 + .5 * (b - a) / uMelt, 0., 1.);
@@ -51,8 +52,8 @@ ${FIELD}
 void main() {
   vec2 css = gl_FragCoord.xy / uRes * uSize;
   vec3 c = water(css + uOrigin);
-  float d = field(css + gBend * 1.6 - vec2(.62, 1.30) * uBevel, uTime);
-  float shade = smoothstep(uBevel * .75, -uBevel * .55, d);
+  float d = field(css + gBend * 1.6 - vec2(.62, 1.30) * uBevel * (1. - .9 * uClear), uTime);
+  float shade = smoothstep(uBevel * .75, -uBevel * .55, d) * (1. - .9 * uClear);
   colour = vec4(c, shade);
 }`
 
@@ -98,7 +99,7 @@ void main() {
   vec2 lamp = normalize(vec2(-.62, -.78));             // where the light comes from
 
   // What shows through it, bent, with the colours pulled slightly apart.
-  float deep = uBevel * (1.3 + 1.9 * h);
+  float deep = uBevel * (1.3 + 1.9 * h) * (1. - .7 * uClear);
   vec3 r = refract(vec3(0., 0., -1.), n, 1. / 1.42);
   vec3 g = refract(vec3(0., 0., -1.), n, 1. / 1.50);
   vec3 b = refract(vec3(0., 0., -1.), n, 1. / 1.60);
@@ -111,25 +112,32 @@ void main() {
   vec3 glass = seen * exp(-vec3(.045, 1.66, 1.42) * way) * mix(1.06, 1.5, uDark);
   glass += mix(vec3(.115, .0, .006), vec3(.44, .016, .040), uDark) * mix(.55 + .45 * h, .50 + .50 * h, uDark);
 
+  // Small letters keep one even red, so their shapes stay whole.
+  vec3 solid = mix(vec3(.80, .030, .115), vec3(.95, .165, .255), uDark) * (.90 + .16 * h);
+  glass = mix(glass, solid, .68 * uClear);
+
   // Light that entered at the lamp's side gathers on the far side, just inside the edge.
   float far = max(dot(n.xy, -lamp), 0.), near = max(dot(n.xy, lamp), 0.);
-  glass += vec3(1., .36, .30) * pow(far, 1.6) * mix(.46, .62, uDark) * (1. - .35 * h);
+  glass += vec3(1., .36, .30) * pow(far, 1.6) * mix(.46, .62, uDark) * (1. - .35 * h) * (1. - .45 * uClear);
   glass *= 1. - .30 * near * near;
 
   // Reflections: the sky at grazing angles, one soft lamp, and its small echo.
   float fres = .02 + .62 * pow(1. - n.z, 3.6);
-  glass = mix(glass, mix(vec3(.90, .985, 1.), vec3(.16, .40, .46), uDark), clamp(fres, 0., .5));
+  glass = mix(glass, mix(vec3(.90, .985, 1.), vec3(.16, .40, .46), uDark), clamp(fres, 0., .5) * (1. - .65 * uClear));
   vec3 halfway = normalize(vec3(lamp * .80, 1.62));
   float gleam = dot(n, halfway);
   float spot = smoothstep(.926, .966, gleam) * .74 + smoothstep(.78, .97, gleam) * .16;
   vec3 back = normalize(vec3(-lamp * 1.25, 1.35));
   spot += smoothstep(.955, .985, dot(n, back)) * .20;
+  spot *= 1. - .38 * uClear;
   glass += spot * mix(vec3(1., .985, .97), vec3(.98, .90, .90), uDark) * mix(1., .80, uDark);
 
   // The bright hairline along an edge that faces the lamp or its far side.
   float line = smoothstep(1.7, .2, abs(d + 1.));
   float facing = abs(dot(normalize(n.xy + 1e-4), lamp));
-  glass += line * pow(facing, 3.) * .55;
+  glass += line * pow(facing, 3.) * .55 * (1. - .3 * uClear);
+  // A deeper rim draws the outline against the pale water.
+  glass *= 1. - .22 * uClear * smoothstep(2.2, .3, -d) * (1. - uDark);
 
   colour = mix(floorPart, vec4(min(glass, 1.), 1.), cover);
 }`
@@ -209,13 +217,15 @@ export type Shape = {
   data: Float32Array
   texWidth: number
   texHeight: number
+  clear: boolean
 }
 
 /** Reads the heading as it is laid out in the page and turns it into a distance field. */
-export function castLetters(heading: HTMLElement, frame: DOMRect): Shape | null {
+export function castLetters(heading: HTMLElement, frame: DOMRect, clear = false): Shape | null {
   const style = getComputedStyle(heading)
   const fontSize = parseFloat(style.fontSize)
-  const scale = Math.min(1, 900 / frame.width)
+  // Phone screens pack two or three dots into each css px, so their field is drawn finer.
+  const scale = Math.min(clear ? 2 : 1, 900 / frame.width)
   const w = Math.ceil(frame.width * scale), h = Math.ceil(frame.height * scale)
   const canvas = document.createElement('canvas')
   canvas.width = w
@@ -247,6 +257,19 @@ export function castLetters(heading: HTMLElement, frame: DOMRect): Shape | null 
   }
   if (!letters.length) return null
 
+  // Safari on iPhone can ignore `expanded` on a canvas and draw narrow letters, which leaves gaps.
+  // So each letter is widened to the room the page gave it.
+  const spacing = parseFloat(style.letterSpacing) || 0
+  const room = letters.reduce((sum, letter) => sum + letter.width - spacing, 0)
+  const wide = room / letters.reduce((sum, letter) => sum + ink.measureText(letter.char).width, 0)
+  const write = (letter: { char: string; x: number; y: number }) => {
+    ink.save()
+    ink.translate(letter.x, letter.y)
+    ink.scale(wide, 1)
+    ink.fillText(letter.char, 0, 0)
+    ink.restore()
+  }
+
   const alpha = (draw: () => void) => {
     ink.clearRect(0, 0, frame.width, frame.height)
     draw()
@@ -256,7 +279,7 @@ export function castLetters(heading: HTMLElement, frame: DOMRect): Shape | null 
   let tilde: Shape['tilde'] = [-1e4, -1e4, 1, 1]
   const enye = letters.find((letter) => letter.char === 'ñ')
   if (enye) {
-    const pixels = alpha(() => ink.fillText('ñ', enye.x, enye.y))
+    const pixels = alpha(() => write(enye))
     let left = w, right = 0, top = h, bottom = 0
     for (let y = 0; y < h; y++) {
       let empty = true
@@ -270,7 +293,7 @@ export function castLetters(heading: HTMLElement, frame: DOMRect): Shape | null 
     if (right > left) tilde = [(left + right) / 2 / scale, (top + bottom) / 2 / scale, (right - left) / 2 / scale, (bottom - top) / 2 / scale]
   }
 
-  const pixels = alpha(() => letters.forEach((letter) => ink.fillText(letter.char, letter.x, letter.y)))
+  const pixels = alpha(() => letters.forEach(write))
   const FAR = 1e20
   const outer = new Float64Array(w * h), inner = new Float64Array(w * h)
   for (let i = 0; i < w * h; i++) {
@@ -282,7 +305,7 @@ export function castLetters(heading: HTMLElement, frame: DOMRect): Shape | null 
   distances(outer, w, h)
   distances(inner, w, h)
 
-  const bevel = fontSize * 0.105
+  const bevel = fontSize * (clear ? 0.085 : 0.105)
   const data = new Float32Array(w * h)
   const seeds: Shape['seeds'] = []
   let state = 7
@@ -294,7 +317,7 @@ export function castLetters(heading: HTMLElement, frame: DOMRect): Shape | null 
   }
   // Rounds the ridge down the middle of each stroke, and the corners with it: glass has no creases.
   soften(data, w, h, Math.max(1, Math.round(bevel * scale * 0.16)))
-  return { width: frame.width, height: frame.height, bevel, fontSize, tilde, seeds, data, texWidth: w, texHeight: h }
+  return { width: frame.width, height: frame.height, bevel, fontSize, tilde, seeds, data, texWidth: w, texHeight: h, clear }
 }
 
 export type Look = {
@@ -328,6 +351,7 @@ export async function createLetters(canvas: HTMLCanvasElement) {
     gl.uniform1i(at('uField'), 0)
     gl.uniform2f(at('uSize'), from.width, from.height)
     gl.uniform1f(at('uBevel'), from.bevel)
+    gl.uniform1f(at('uClear'), from.clear ? 1 : 0)
     gl.uniform1f(at('uThin'), look.thin)
     gl.uniform1f(at('uMelt'), Math.max(1, look.melt))
     gl.uniform4f(at('uTilde'), ...from.tilde)

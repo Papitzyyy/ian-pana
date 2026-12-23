@@ -46,7 +46,7 @@ const easeOut = (x: number) => 1 - (1 - x) ** 3
 const settle = (x: number) => (x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(8.4 * x) * (1 - x ** 6))
 
 const INTRO = 1.9
-/** Must match the media query for the plain name in parts.css. */
+/** Screens where the name is small, so its glass is made clearer. */
 const SMALL = '(max-width: 760px), (max-height: 480px)'
 
 function look(now: number): Look {
@@ -160,8 +160,9 @@ function resize() {
   if (letters && lettersCanvas && heading) {
     const box = lettersCanvas.getBoundingClientRect()
     if (box.width > 10) {
-      shape = castLetters(heading, box)
-      if (shape) letters.setShape(shape, Math.max(1, Math.min(devicePixelRatio || 1, 2) * quality))
+      const clear = matchMedia(SMALL).matches
+      shape = castLetters(heading, box, clear)
+      if (shape) letters.setShape(shape, Math.max(1, Math.min(devicePixelRatio || 1, clear ? 3 : 2) * quality))
     }
   }
   if (still) paintOnce()
@@ -281,8 +282,6 @@ export async function pourLetters(parts: { section: HTMLElement; title: HTMLElem
   heading = parts.title
   words = parts.words
   lettersCanvas = parts.canvas
-  // At phone size the glare and shadow of the glass hide the shapes of the letters: plain ones stay.
-  if (matchMedia(SMALL).matches) return false
   const style = getComputedStyle(parts.title)
   const [running, made] = await Promise.all([
     ready,

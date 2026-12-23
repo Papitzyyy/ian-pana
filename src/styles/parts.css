@@ -25,13 +25,6 @@
   .hero-name { font-size: min(23vw, 19svh) }
   .hero h1 { width: min-content; white-space: normal; line-height: .9 }
 }
-/* Phones: the name is crisp, solid and glossy, so it reads at a glance. */
-@media (max-width: 760px), (max-height: 480px) {
-  .hero-glass { display: none }
-  .js .hero h1 { opacity: 1; animation: none }
-  .hero h1 { padding-top: .08em; background: linear-gradient(180deg, var(--red-1) 30%, var(--red-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1.5px 0 rgb(255 255 255 / .6)) }
-  [data-theme='dark'] .hero h1 { filter: none; background-image: linear-gradient(180deg, #ff7a84 30%, #ee3350) }
-}
 @media (max-width: 385px) {
   .hero .actions { flex-wrap: nowrap; gap: 8px }
   .hero .press { padding: 0 4.6vw; gap: 2vw; font-size: clamp(.86rem, 4.2vw, 1.04rem) }
