@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Toaster } from 'tastie'
 import { Contact } from './components/Contact'
 import { Dock } from './components/Dock'
+import { GymSystem } from './components/GymSystem'
 import { Hero } from './components/Hero'
 import { InternTrack } from './components/InternTrack'
 import { Skills } from './components/Skills'
@@ -26,6 +27,7 @@ export function App() {
         <Hero />
         <Tankful />
         <InternTrack />
+        <GymSystem />
         <Skills />
         <Contact />
       </main>
