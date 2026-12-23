@@ -49,6 +49,7 @@ export const skills: Array<{ design?: boolean; icon: string; name: string; proof
   { icon: 'database', name: 'Postgres and Supabase', proof: 'Schema design, versioned migrations, and row-level security.', where: ['interntrack'] },
   { icon: 'terminal', name: 'TypeScript, React and Node', proof: 'A website, its API and a phone app in one language. This page too.', where: ['interntrack'] },
   { icon: 'touch', name: 'React Native and Expo', proof: 'The InternTrack phone app, one codebase for iPhone and Android.', where: ['interntrack'] },
+  { icon: 'plug', name: 'PHP and Laravel', proof: 'Web apps with a Laravel API behind them, and mobile apps that use the same API.', where: [] },
   { icon: 'terminal', name: 'Python', proof: 'A desktop gym management system with a Tkinter interface, my second-year object-oriented programming project.', where: [] },
   { icon: 'layers', name: 'SQL', proof: 'Rules the database enforces itself, like when a task can still be handed in.', where: ['interntrack'] },
   { icon: 'package', name: 'Hosting and deploys', proof: 'Docker, GitHub Actions, Azure Container Apps and Static Web Apps. Google Cloud Run before Azure.', where: ['tankful', 'interntrack'] },

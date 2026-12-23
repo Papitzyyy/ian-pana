@@ -15,7 +15,7 @@ const pages: Record<View, { light: string; dark: string; alt: string }> = {
 }
 
 /** One picture for each theme. The page fetches the other set once it has nothing else to do. */
-function Themed({ light, dark, alt, width, height }: { light: string; dark: string; alt: string; width: number; height: number }) {
+export function Themed({ light, dark, alt, width, height }: { light: string; dark: string; alt: string; width: number; height: number }) {
   return <>
     <img className="only-light" src={light} alt={alt} width={width} height={height} loading="lazy" decoding="sync" draggable={false} />
     <img className="only-dark" src={dark} alt={alt} width={width} height={height} loading="lazy" decoding="sync" draggable={false} />

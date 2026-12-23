@@ -1,22 +1,40 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Clock, Drop, Home, Mail, PuzzlePiece, type JiggiconHandle } from 'jiggicons-react'
+import { Clock, Drop, Home, Mail, Message, PuzzlePiece, Rocket, type JiggiconHandle } from 'jiggicons-react'
 import { useDrop } from '../lib/drop'
 import { useLens } from '../lib/lens'
 import { isStill, splash } from '../lib/pool'
 import { jiggle } from '../lib/spring'
+import { usePage, type Page } from '../lib/page'
 import { switchTheme, useTheme } from '../lib/theme'
 import type { Jiggly } from './ui'
 
-const places: Array<{ id: string; label: string; icon: Jiggly }> = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'tankful', label: 'Tankful', icon: Drop },
-  { id: 'interntrack', label: 'InternTrack', icon: Clock },
-  { id: 'skills', label: 'Skills', icon: PuzzlePiece },
-  { id: 'contact', label: 'Contact', icon: Mail },
-]
+type Place = { id: string; label: string; icon: Jiggly; href?: string }
 
-function useCurrentPlace() {
-  const [current, setCurrent] = useState(0)
+// On a project page, Home leads back to the home page; every other place is on the page itself.
+const placesOf: Record<Page, Place[]> = {
+  home: [
+    { id: 'home', label: 'Home', icon: Home },
+    { id: 'work', label: 'Work', icon: Rocket },
+    { id: 'skills', label: 'Skills', icon: PuzzlePiece },
+    { id: 'contact', label: 'Contact', icon: Mail },
+  ],
+  interntrack: [
+    { id: 'home', label: 'Home', icon: Home, href: '../' },
+    { id: 'interntrack', label: 'InternTrack', icon: Clock },
+    { id: 'playground', label: 'Try the AI', icon: Message },
+    { id: 'contact', label: 'Contact', icon: Mail },
+  ],
+  tankful: [
+    { id: 'home', label: 'Home', icon: Home, href: '../' },
+    { id: 'tankful', label: 'Tankful', icon: Drop },
+    { id: 'install', label: 'Set up', icon: PuzzlePiece },
+    { id: 'contact', label: 'Contact', icon: Mail },
+  ],
+}
+
+function useCurrentPlace(places: Place[]) {
+  const first = Math.max(0, places.findIndex((place) => !place.href))
+  const [current, setCurrent] = useState(first)
   const held = useRef<{ index: number; until: number } | null>(null)
   useEffect(() => {
     let queued = 0
@@ -27,8 +45,9 @@ function useCurrentPlace() {
         held.current = null
       }
       const line = innerHeight * 0.42
-      let found = 0
+      let found = first
       places.forEach((place, i) => {
+        if (place.href) return
         const top = document.getElementById(place.id)?.getBoundingClientRect().top ?? Infinity
         if (top <= line) found = i
       })
@@ -48,14 +67,15 @@ function useCurrentPlace() {
       removeEventListener('scrollend', arrived)
       removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [places, first])
   const go = (index: number) => {
     const place = places[index]
+    if (place.href) { location.href = place.href; return }
     const section = document.getElementById(place.id)
     if (!section) return
     held.current = { index, until: performance.now() + 1600 }
     setCurrent(index)
-    const top = index === 0 ? 0 : section.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(section).scrollMarginTop || '0')
+    const top = index === first ? 0 : section.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(section).scrollMarginTop || '0')
     scrollTo({ top, behavior: isStill() ? 'auto' : 'smooth' })
     history.replaceState(null, '', `#${place.id}`)
     const heading = section.querySelector<HTMLElement>('h1, h2')
@@ -66,7 +86,8 @@ function useCurrentPlace() {
 }
 
 export function Dock() {
-  const { current, go } = useCurrentPlace()
+  const places = placesOf[usePage()]
+  const { current, go } = useCurrentPlace(places)
   const bar = useRef<HTMLDivElement>(null), drop = useRef<HTMLSpanElement>(null), copy = useRef<HTMLSpanElement>(null)
   const icons = useRef<Array<JiggiconHandle | null>>([])
   const pick = (index: number) => { icons.current[index]?.play(); go(index) }
@@ -82,7 +103,7 @@ export function Dock() {
       <div className="dock-bar glass" ref={bar} data-dry>
         <div className="drop-base">
           {places.map(({ id, label, icon: Icon }, i) => (
-            <a key={id} href={`#${id}`} data-tab aria-current={i === current ? 'true' : undefined} onClick={(event) => click(event, i)}>
+            <a key={id} href={places[i].href ?? `#${id}`} data-tab aria-current={i === current ? 'true' : undefined} onClick={(event) => click(event, i)}>
               <Icon size={24} variant="outline" animate="none" /><span>{label}</span>
             </a>
           ))}

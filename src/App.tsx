@@ -2,15 +2,16 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Toaster } from 'tastie'
 import { Contact } from './components/Contact'
 import { Dock } from './components/Dock'
-import { GymSystem } from './components/GymSystem'
 import { Hero } from './components/Hero'
 import { InternTrack } from './components/InternTrack'
 import { Skills } from './components/Skills'
 import { Tankful } from './components/Tankful'
+import { Work } from './components/Work'
+import { PageContext, type Page } from './lib/page'
 import { setPoolTheme, startPool } from './lib/pool'
 import { currentTheme, useTheme, watchSystemTheme } from './lib/theme'
 
-export function App() {
+export function App({ page }: { page: Page }) {
   const water = useRef<HTMLCanvasElement>(null)
   const theme = useTheme()
   useLayoutEffect(() => {
@@ -20,19 +21,17 @@ export function App() {
   }, [])
   useEffect(watchSystemTheme, [])
   return (
-    <>
-      <a className="skip" href="#tankful">Skip to the work</a>
+    <PageContext value={page}>
+      <a className="skip" href={page === 'home' ? '#work' : `#${page}`}>{page === 'home' ? 'Skip to the work' : 'Skip to the content'}</a>
       <canvas className="water" ref={water} aria-hidden="true" />
-      <main>
-        <Hero />
-        <Tankful />
-        <InternTrack />
-        <GymSystem />
-        <Skills />
+      <main data-page={page}>
+        {page === 'home' && <><Hero /><Work /><Skills /></>}
+        {page === 'interntrack' && <InternTrack />}
+        {page === 'tankful' && <Tankful />}
         <Contact />
       </main>
       <Dock />
       <Toaster position="top-center" sound={false} fill={theme === 'dark' ? '#0c3a45' : '#ffffff'} />
-    </>
+    </PageContext>
   )
 }

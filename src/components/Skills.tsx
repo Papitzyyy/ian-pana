@@ -33,7 +33,7 @@ export function Skills() {
                   <Mono name={skill.icon} size={30} />
                   <h4>{skill.name}</h4>
                   <p>{skill.proof}</p>
-                  <span className="where">{skill.where.map((place) => <a key={place} href={`#${place}`}>{label[place]}</a>)}</span>
+                  <span className="where">{skill.where.map((place) => <a key={place} href={`./${place}/`}>{label[place]}</a>)}</span>
                 </li>
               ))}
             </ul>

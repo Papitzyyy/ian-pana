@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Mail, Saved } from 'jiggicons-react'
 import { me } from '../content'
+import { useHome } from '../lib/page'
 import { Press, copyText } from './ui'
 
 function useLocalTime(timeZone: string) {
@@ -15,6 +16,7 @@ function useLocalTime(timeZone: string) {
 }
 
 export function Contact() {
+  const home = useHome()
   const time = useLocalTime(me.timeZone)
   return (
     <section id="contact" className="part contact"><div className="contact-words">
@@ -28,7 +30,7 @@ export function Contact() {
       </div>
       {import.meta.env.DEV && !me.email && <p className="todo">Only you see this: add your email in src/content.ts.</p>}
       <footer>
-        <p>© 2026 {me.name}. <a href="./licenses.txt">Licenses</a></p>
+        <p>© 2026 {me.name}. <a href={`${home}licenses.txt`}>Licenses</a></p>
       </footer>
     </div></section>
   )

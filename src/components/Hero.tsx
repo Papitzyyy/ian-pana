@@ -23,7 +23,7 @@ export function Hero() {
       <div className="hero-words" ref={words}>
         <p><b>{intro[0]}</b> {intro[1]}</p>
         <div className="actions">
-          <Press tone="red" icon={Rocket} href="#tankful">See my work</Press>
+          <Press tone="red" icon={Rocket} href="#work">See my work</Press>
           <Press icon={Message} href="#contact">Contact</Press>
         </div>
       </div>

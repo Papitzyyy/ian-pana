@@ -1,5 +1,8 @@
 import mark from '../assets/interntrack-mark.webp'
 import { built, links } from '../content'
+import { Assistant } from './Assistant'
+import { Back } from './Back'
+import { Playground } from './Playground'
 import { RowSecurity } from './RowSecurity'
 import { Screens } from './Screens'
 import { TimeClock } from './TimeClock'
@@ -8,9 +11,10 @@ import { Mono, Press } from './ui'
 export function InternTrack() {
   return (
     <section id="interntrack" className="part">
+      <Back />
       <header className="part-head">
         <span className="app-icon"><img src={mark} alt="" width={256} height={256} loading="lazy" /></span>
-        <h2>InternTrack</h2>
+        <h1 className="h2">InternTrack</h1>
         <p className="lead">Interns time in with a selfie and a location check, hand in tasks and log their day. Supervisors and coordinators follow along, live. It runs on the web, iPhone and Android.</p>
         <div className="part-side">
           <p>Three of us did the research at Eastern Visayas State University. I did the development: every commit is mine, 189 so far. An earlier version ran on PHP and MySQL, and I replaced it with TypeScript on Supabase.</p>
@@ -19,6 +23,10 @@ export function InternTrack() {
       </header>
 
       <Screens />
+
+      <Playground />
+
+      <Assistant />
 
       <div className="chapter">
         <div className="chapter-words">

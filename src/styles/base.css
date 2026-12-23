@@ -69,8 +69,8 @@ body {
 }
 [data-theme='dark'] body { background: linear-gradient(#062830, #04161b 100vh) no-repeat #04161b }
 h1, h2, h3 { text-wrap: balance; color: var(--ink) }
-h2 { font-size: clamp(2.9rem, 1.4rem + 5.4vw, 6rem); font-weight: 860; font-stretch: 122%; line-height: .98; letter-spacing: -.028em }
-h3 { font-size: clamp(1.62rem, 1.2rem + 1.5vw, 2.5rem); font-weight: 760; font-stretch: 112%; line-height: 1.1; letter-spacing: -.018em }
+h2, .h2 { font-size: clamp(2.9rem, 1.4rem + 5.4vw, 6rem); font-weight: 860; font-stretch: 122%; line-height: .98; letter-spacing: -.028em }
+h3, .h3 { font-size: clamp(1.62rem, 1.2rem + 1.5vw, 2.5rem); font-weight: 760; font-stretch: 112%; line-height: 1.1; letter-spacing: -.018em }
 p { text-wrap: pretty }
 b, strong { font-weight: 680 }
 a { color: inherit }
