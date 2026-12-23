@@ -46,6 +46,8 @@ const easeOut = (x: number) => 1 - (1 - x) ** 3
 const settle = (x: number) => (x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(8.4 * x) * (1 - x ** 6))
 
 const INTRO = 1.9
+/** Must match the media query for the plain name in parts.css. */
+const SMALL = '(max-width: 760px), (max-height: 480px)'
 
 function look(now: number): Look {
   if (!shape) return { thin: 0, wave: 0, melt: 1, drops: [] }
@@ -279,6 +281,8 @@ export async function pourLetters(parts: { section: HTMLElement; title: HTMLElem
   heading = parts.title
   words = parts.words
   lettersCanvas = parts.canvas
+  // At phone size the glare and shadow of the glass hide the shapes of the letters: plain ones stay.
+  if (matchMedia(SMALL).matches) return false
   const style = getComputedStyle(parts.title)
   const [running, made] = await Promise.all([
     ready,

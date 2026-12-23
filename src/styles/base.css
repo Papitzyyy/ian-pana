@@ -92,7 +92,7 @@ h1:focus, h2:focus { outline: none }
 .lead { font-size: clamp(1.22rem, 1.05rem + .62vw, 1.62rem); line-height: 1.42; font-weight: 470; letter-spacing: -.008em }
 .actions { display: flex; flex-wrap: wrap; gap: 12px }
 
-.water { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .35s }
+.water { position: fixed; inset: 0; width: 100%; height: calc(100lvh + 160px); z-index: -1; opacity: 0; transition: opacity .35s }
 [data-water] .water { opacity: 1 }
 
 .only-dark, [data-theme='dark'] .only-light { display: none }
