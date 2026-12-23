@@ -1,0 +1,107 @@
+@font-face {
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2') format('woff2');
+}
+
+:root {
+  --ink: #06282f;
+  --soft: #274f57;
+  --red: #b0102a;
+  --red-1: #d6223b;
+  --red-2: #a30b24;
+  --teal: #0a7482;
+  --good: #0b6b4a;
+  --warn: #8a5200;
+  --line: rgb(6 40 47 / .14);
+  --slab: rgb(255 255 255 / .62);
+  --slab-line: rgb(255 255 255 / .9);
+  --well: rgb(0 122 142 / .1);
+  --solid: #f4fcfc;
+  --glass: rgb(255 255 255 / .34);
+  --glass-strong: rgb(243 253 253 / .72);
+  --frost: rgb(238 251 251 / .8);
+  --rim: rgb(255 255 255 / .95);
+  --rim-low: rgb(255 255 255 / .28);
+  --shadow: rgb(8 72 84 / .34);
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --bounce: linear(0, .009 1.1%, .038 2.4%, .15 5.2%, .52 12.4%, .7 16.4%, .85 20.6%, .955 24.8%, 1.018 28.7%, 1.054 33.2%, 1.065 38%, 1.056 43.3%, 1.017 56.2%, 1.002 65.2%, .996 76%, 1);
+  --slide: cubic-bezier(.45, 0, .15, 1);
+  --edge: clamp(18px, 4.6vw, 88px);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --ink: #e9f6f6;
+  --soft: #a6c5c9;
+  --red: #ff7d86;
+  --red-1: #d42a41;
+  --red-2: #960c22;
+  --teal: #1798a8;
+  --good: #63dba5;
+  --warn: #ffc069;
+  --line: rgb(176 232 236 / .16);
+  --slab: rgb(12 50 60 / .62);
+  --slab-line: rgb(176 232 236 / .17);
+  --well: rgb(0 14 18 / .38);
+  --solid: #0a323c;
+  --glass: rgb(150 226 232 / .1);
+  --glass-strong: rgb(9 42 51 / .74);
+  --frost: rgb(10 48 58 / .82);
+  --rim: rgb(214 250 252 / .62);
+  --rim-low: rgb(190 240 244 / .1);
+  --shadow: rgb(0 8 11 / .72);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box }
+* { margin: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 40px }
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  font: 440 17.5px/1.56 'Mona Sans', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(#a9e4e8, #d9f4f4 100vh) no-repeat #d9f4f4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme='dark'] body { background: linear-gradient(#062830, #04161b 100vh) no-repeat #04161b }
+h1, h2, h3 { text-wrap: balance; color: var(--ink) }
+h2 { font-size: clamp(2.9rem, 1.4rem + 5.4vw, 6rem); font-weight: 860; font-stretch: 122%; line-height: .98; letter-spacing: -.028em }
+h3 { font-size: clamp(1.62rem, 1.2rem + 1.5vw, 2.5rem); font-weight: 760; font-stretch: 112%; line-height: 1.1; letter-spacing: -.018em }
+p { text-wrap: pretty }
+b, strong { font-weight: 680 }
+a { color: inherit }
+ul, dl { padding: 0; list-style: none }
+dd { margin: 0 }
+img, svg, canvas { display: block; max-width: 100% }
+img { height: auto }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+code, pre { font-family: var(--mono); font-size: .9em }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 10px }
+h1:focus, h2:focus { outline: none }
+::selection { background: rgb(214 34 59 / .24) }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: fixed; z-index: 90; left: 16px; top: -80px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--solid); font-weight: 650; text-decoration: none }
+.skip:focus { top: 16px }
+.mono { --mono-2: color-mix(in srgb, currentColor 40%, #fff) }
+[data-theme='dark'] .mono { --mono-2: color-mix(in srgb, currentColor 46%, #04161b) }
+.lead { font-size: clamp(1.22rem, 1.05rem + .62vw, 1.62rem); line-height: 1.42; font-weight: 470; letter-spacing: -.008em }
+.actions { display: flex; flex-wrap: wrap; gap: 12px }
+
+.water { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .35s }
+[data-water] .water { opacity: 1 }
+
+.only-dark, [data-theme='dark'] .only-light { display: none }
+[data-theme='dark'] .only-dark { display: block }
+
+/* The other theme opens as one sharp circle; nothing else may fade underneath it. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+.switching, .switching *, .switching *::before, .switching *::after { transition: none !important }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+}

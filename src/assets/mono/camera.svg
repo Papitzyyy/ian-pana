@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="camera-top-plate" d="M3 8.5v-.9a1.6 1.6 0 0 1 1.6-1.6h2.18l1.3-2a2.1 2.1 0 0 1 1.76-.95h4.02c.7 0 1.36.35 1.75.93L17 6h2.4A1.6 1.6 0 0 1 21 7.6v.9Z" fill="#A6A6A6" />
+  <rect data-part="camera-chassis" x="1.8" y="7.4" width="20.4" height="13.25" rx="2.7" fill="#505050" />
+  <g data-part="camera-lens">
+    <circle data-part="camera-lens-rim" cx="11.6" cy="13.8" r="4.6" fill="#A6A6A6" />
+    <circle data-part="camera-lens-glass" cx="11.6" cy="13.8" r="2.45" fill="#505050" />
+  </g>
+  <rect data-part="camera-flash" x="17.5" y="9.35" width="2.5" height="1.55" rx="0.775" fill="#A6A6A6" />
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="wallet-card" d="M3.15 7.25c.03-1.15.71-1.94 1.83-2.16l11.96-2.37c1.12-.22 2.16.66 2.16 1.8v5.26H3.15Z" fill="#A6A6A6" />
+  <path data-part="wallet-pocket" d="M4.85 6.9h13.3a2.55 2.55 0 0 1 2.55 2.55v8.8a2.55 2.55 0 0 1-2.55 2.55H4.85a2.75 2.75 0 0 1-2.75-2.75v-8.4A2.75 2.75 0 0 1 4.85 6.9Z" fill="#505050" />
+  <g data-part="wallet-clasp">
+    <path data-part="wallet-clasp-tab" d="M16.58 11.25h4.5c.48 0 .87.39.87.87v3.46c0 .48-.39.87-.87.87h-4.5a2.6 2.6 0 0 1 0-5.2Z" fill="#A6A6A6" />
+    <circle data-part="wallet-clasp-stud" cx="17" cy="13.85" r="0.95" fill="#505050" />
+  </g>
+</svg>

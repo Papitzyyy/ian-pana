@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ian Paña, web and app developer</title>
+    <meta name="description" content="Freelance web and app developer in the Philippines. I build, deploy, and maintain production apps with React, Node, Postgres, and Supabase. Projects: Tankful and InternTrack." />
+    <meta name="theme-color" content="#a9e4e8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ian Paña, web and app developer" />
+    <meta property="og:description" content="I build, deploy, and maintain production apps with React, Node, Postgres, and Supabase." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <script>
+      // Picks the theme before anything is drawn, so the page never flashes the wrong one.
+      (function (root) {
+        root.className = 'js'
+        var theme
+        try { theme = localStorage.getItem('ian-pana-theme') } catch (e) {}
+        if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        root.dataset.theme = theme
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#04161b'
+      })(document.documentElement)
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

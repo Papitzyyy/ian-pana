@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="plug-cable" d="M12 15.9v2.15a2.75 2.75 0 0 0 2.75 2.75h1.75" fill="none" stroke="#505050" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-part="plug-pins">
+    <rect data-part="plug-pins-left" x="7.8" y="2.3" width="2.15" height="7.05" rx="1.075" fill="#A6A6A6" />
+    <rect data-part="plug-pins-right" x="14.05" y="2.3" width="2.15" height="7.05" rx="1.075" fill="#A6A6A6" />
+  </g>
+  <path data-part="plug-housing" d="M5.55 7.65h12.9v3.95a6.45 6.45 0 0 1-12.9 0Z" fill="#505050" />
+  <rect data-part="plug-collar" x="4.4" y="7.15" width="15.2" height="2.55" rx="1.275" fill="#A6A6A6" />
+</svg>

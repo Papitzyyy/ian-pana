@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <circle data-part="compass-case" cx="12" cy="12" r="10" fill="#505050" />
+  <g data-part="compass-ticks">
+    <circle data-part="compass-ticks-north" cx="12" cy="4.8" r="0.7" fill="#A6A6A6" />
+    <circle data-part="compass-ticks-south" cx="12" cy="19.2" r="0.7" fill="#A6A6A6" />
+  </g>
+  <g data-part="compass-needle">
+    <path data-part="compass-needle-tip" d="m16.8 6.3-1.95 7.91-7.65 3.49 1.95-7.91Z" fill="#A6A6A6" />
+    <path data-part="compass-needle-tail" d="m8.97 15.66 1.29-4.26 2.86 2.26Z" fill="#505050" />
+  </g>
+  <circle data-part="compass-pivot" cx="12" cy="12" r="0.87" fill="#505050" />
+</svg>

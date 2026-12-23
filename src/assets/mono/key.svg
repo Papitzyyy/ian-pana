@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="key-blade" d="m12.95 9.2 3.05 3.05-8.2 8.2c-.31.31-.73.48-1.17.48H3.45a.8.8 0 0 1-.8-.8v-2.05c0-.42.17-.83.47-1.13l2.09-2.09h1.95v-1.95h1.95v-1.65Z" fill="#A6A6A6" />
+  <path data-part="key-bow" d="M21.8 7.95a5.95 5.95 0 1 1-11.9 0 5.95 5.95 0 1 1 11.9 0Zm-2.95-1.3a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z" fill="#505050" fill-rule="evenodd" />
+  <path data-part="key-eyelet" d="M19.7 6.65a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm-.85 0a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z" fill="#A6A6A6" fill-rule="evenodd" />
+</svg>

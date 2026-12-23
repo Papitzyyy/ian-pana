@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <rect data-part="clipboard-board" x="4.3" y="4.3" width="15.4" height="17.2" rx="2.6" fill="#505050" />
+  <path data-part="clipboard-clip" d="M9.5 3.7a2.58 2.58 0 0 1 5 0h1.25c.83 0 1.5.67 1.5 1.5V7a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1V5.2c0-.83.67-1.5 1.5-1.5ZM12.7 3.95a.7.7 0 1 0-1.4 0 .7.7 0 1 0 1.4 0Z" fill="#A6A6A6" fill-rule="evenodd" />
+  <rect data-part="clipboard-long-line" x="7.8" y="11" width="8.4" height="1.9" rx="0.95" fill="#A6A6A6" />
+  <rect data-part="clipboard-short-line" x="7.8" y="15" width="5.55" height="1.9" rx="0.95" fill="#A6A6A6" />
+</svg>
